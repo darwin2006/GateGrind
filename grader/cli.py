@@ -30,11 +30,20 @@ def main():
         required=True,
         help="Path to the Verilog solution file to grade"
     )
+    grade_parser.add_argument(
+        "--sandbox",
+        action="store_true",
+        help="Run submission inside locked-down Docker sandbox"
+    )
 
     args = parser.parse_args()
 
     if args.command == "grade":
-        result = run_submission(problem_id=args.problem, user_code_path=args.file)
+        if args.sandbox:
+            from grader.sandbox import run_submission_sandboxed
+            result = run_submission_sandboxed(problem_id=args.problem, user_code_path=args.file)
+        else:
+            result = run_submission(problem_id=args.problem, user_code_path=args.file)
         
         print("=" * 60)
         print(f"GRADER RESULT: {args.problem}")

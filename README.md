@@ -1,132 +1,154 @@
-# VLSI Platform Grader (Phase 1)
+# VLSI Platform Grader (Phase 1, Phase 2 Sandbox & Phase 3 FastAPI Backend)
 
-A lightweight command-line auto-grader for Verilog HDL submissions, powered by Icarus Verilog (`iverilog` + `vvp`).
+A lightweight, secure auto-grading platform for Verilog HDL submissions, powered by Icarus Verilog (`iverilog` + `vvp`), Docker container isolation, and a FastAPI backend with Supabase PostgreSQL database storage.
+
+> [!WARNING]
+> **Security Notice**: Current grading uses the local grader for development. Docker sandboxing is not yet active for API submissions in Phase 3. This local execution mode is not production-safe for untrusted public users without container sandboxing enabled.
 
 ---
 
 ## Technical Stack
-- **Python**: 3.10+ (Standard library only: `subprocess`, `pathlib`, `tempfile`, `json`, `argparse`)
-- **Simulator**: Icarus Verilog (`iverilog` compiler + `vvp` simulation runtime)
-- **Testing**: `pytest`
-
----
-
-## Installation & Setup
-
-### 1. Icarus Verilog Setup
-
-#### Windows
-Choose one of the following methods:
-- **Chocolatey** (Admin Command Prompt):
-  ```cmd
-  choco install iverilog -y
-  ```
-- **Scoop**:
-  ```cmd
-  scoop install iverilog
-  ```
-- **Installer (Recommended)**:
-  Download the installer from [bleyer.org/icarus](http://bleyer.org/icarus/). Run the setup wizard and ensure **"Add to PATH"** is selected.
-
-Verify installation in terminal:
-```cmd
-iverilog -v
-vvp -v
-```
-
-#### macOS
-Install via Homebrew:
-```bash
-brew install icarus-verilog
-```
-
-Verify installation:
-```bash
-iverilog -v
-vvp -v
-```
-
-#### Linux (Ubuntu / Debian / RHEL / Fedora)
-- **Ubuntu/Debian**:
-  ```bash
-  sudo apt-get update && sudo apt-get install -y iverilog
-  ```
-- **Fedora/RHEL**:
-  ```bash
-  sudo dnf install -y iverilog
-  ```
+- **Backend Framework**: FastAPI & Uvicorn
+- **Database & ORM**: Supabase PostgreSQL & SQLAlchemy 2.x
+- **Configuration & Validation**: Pydantic v2 & `pydantic-settings`
+- **Language & Runtime**: Python 3.10+
+- **HDL Simulator**: Icarus Verilog (`iverilog` compiler + `vvp` simulation runtime)
+- **Container Sandbox**: Docker (Debian Bookworm slim image)
+- **Testing**: `pytest` & HTTPX `TestClient`
 
 ---
 
 ## Project Structure
 
-```
+```text
 vlsi-platform/
+  backend/
+    __init__.py
+    config.py          # Environment settings loader (.env, DATABASE_URL)
+    database.py        # SQLAlchemy engine, session maker, DB init & problem sync
+    models.py          # SQLAlchemy models (Problem, Submission)
+    schemas.py         # Pydantic schemas (ProblemSummary, ProblemDetail, SubmissionCreate, SubmissionResponse)
+    main.py            # FastAPI application, CORS, and endpoint routes
+    services/
+      __init__.py
+      grading_service.py # Service layer wrapping the Verilog grader
   grader/
     __init__.py
-    grader.py          # Core grading logic
-    cli.py             # CLI entry point
+    grader.py          # Core host grading logic & output parsing
+    sandbox.py         # Docker sandboxed runner & container manager
+    cli.py             # CLI entry point supporting --sandbox
+  sandbox/
+    Dockerfile         # Debian Bookworm minimal iverilog sandbox image
   problems/
     mux2to1/
-      meta.json        # Metadata (ID, title, time limit)
+      meta.json        # Problem metadata (ID, title, difficulty, time limit)
       spec.md          # Problem specification & port list
       starter.v        # Template starter code
-      testbench.v      # Exhaustive testbench
+      testbench.v      # Hidden exhaustive testbench
       reference.v      # Correct solution
-      broken/          # 3 deliberately wrong solutions
-        broken_1.v
-        broken_2.v
-        broken_3.v
+      broken/          # Deliberately flawed solutions
   tests/
     __init__.py
-    test_grader.py     # Pytest suite
-  README.md            # Setup and usage guide
-  NOTES.md             # Stack notes, design details & progress log
+    test_backend.py    # Pytest suite for FastAPI endpoints & database integration
+    test_grader.py     # Pytest suite for direct host grader
+    test_sandbox.py    # Pytest suite for Docker sandboxed grader
+  .env.example         # Environment variable template
+  requirements.txt     # Python dependencies
+  README.md            # Documentation
+  NOTES.md             # Development notes
 ```
+
+---
+
+## Environment & Database Setup
+
+1. **Install Dependencies**:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+2. **Configure `.env`**:
+   Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   Set your Supabase PostgreSQL connection string in `.env`:
+   ```env
+   DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db.YOUR_SUPABASE_HOST.supabase.co:5432/postgres
+   ```
+
+---
+
+## Running the FastAPI Backend
+
+Start the development server with live reload:
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+The API will run locally at `http://127.0.0.1:8000`.
+
+### Interactive API Documentation (Swagger)
+- **Swagger UI**: `http://127.0.0.1:8000/docs`
+- **OpenAPI Schema**: `http://127.0.0.1:8000/openapi.json`
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | Root status endpoint (`{"status": "ok", "service": "VLSI Practice API"}`) |
+| `GET` | `/api/health` | Application health check endpoint (`{"status": "healthy"}`) |
+| `GET` | `/api/problems` | List all available public problems (`ProblemSummary`) |
+| `GET` | `/api/problems/{problem_id}` | Get problem details and starter code (`ProblemDetail`) |
+| `POST` | `/api/problems/{problem_id}/submit` | Submit Verilog code for grading and save result to PostgreSQL |
+| `GET` | `/api/submissions/{submission_id}` | Retrieve stored submission result by submission ID |
+
+---
+
+## Database Schema (PostgreSQL)
+
+### `problems`
+- `id` (String, Primary Key) - e.g., `"mux2to1"`
+- `title` (String) - e.g., `"2-to-1 Multiplexer"`
+- `description` (Text) - Problem instructions & truth table
+- `difficulty` (String) - e.g., `"Easy"`
+- `starter_code` (Text) - Initial Verilog code template
+- `created_at` (DateTime) - Timestamp of creation
+
+### `submissions`
+- `id` (String / UUID, Primary Key)
+- `problem_id` (String, Foreign Key -> `problems.id`)
+- `code` (Text) - Submitted Verilog code
+- `status` (String) - `PASS`, `FAIL`, `COMPILE_ERROR`, `TIMEOUT`, `ERROR`
+- `message` (Text) - Summary result message
+- `details` (Text) - Full simulation output log
+- `submitted_at` (DateTime) - Submission timestamp
 
 ---
 
 ## CLI Usage
 
-Run the grader on any Verilog solution file using python:
-
+### Direct Host Grader
 ```bash
 python -m grader.cli grade --problem mux2to1 --file problems/mux2to1/reference.v
 ```
 
-Example Output:
-```text
-============================================================
-GRADER RESULT: mux2to1
-============================================================
-Status:     PASS
-Message:    PASS: All 8 test cases passed.
-Runtime:    24 ms
-------------------------------------------------------------
-Details:
-PASS: All 8 test cases passed.
-============================================================
-```
-
-Testing a broken solution:
+### Docker Sandboxed Grader
 ```bash
-python -m grader.cli grade --problem mux2to1 --file problems/mux2to1/broken/broken_1.v
+python -m grader.cli grade --problem mux2to1 --file problems/mux2to1/reference.v --sandbox
 ```
-
----
-
-## Testbench Contract
-
-Every testbench must adhere to the following output contract:
-1. Print exactly one result line starting with `"PASS"` (on success) or `"FAIL:"` (followed by failure details on mismatch).
-2. The grader captures stdout and parses for the `"PASS"` or `"FAIL:"` prefix.
 
 ---
 
 ## Running Unit Tests
 
-Run `pytest` to execute all tests:
+Execute the full test suite (backend API tests, database tests, host grader tests, and sandbox tests):
 
 ```bash
 python -m pytest
 ```
+
+If Docker is not running on the system, Docker sandbox tests are automatically skipped without failing the test suite.

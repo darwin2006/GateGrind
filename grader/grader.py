@@ -94,21 +94,16 @@ def _find_binary(name: str) -> str:
     return name
 
 
-def run_submission(problem_id: str, user_code_path: str, problems_dir: str = None) -> dict:
+def _load_problem(problem_id: str, user_code_path: str, problems_dir: str = None):
     """
-    Grading function for Verilog code submissions.
+    Validates user file and problem setup.
     
-    Args:
-        problem_id (str): Identifier of the problem (e.g., 'mux2to1').
-        user_code_path (str): Path to the user's Verilog file.
-        problems_dir (str, optional): Base directory for problems. Defaults to 'problems' relative to workspace root.
-        
     Returns:
-        dict: Result containing status, message, details, and runtime_ms.
+        tuple: (user_file: Path, tb_path: Path, meta: dict, time_limit_sec: float, error_dict: dict|None)
     """
     user_file = pathlib.Path(user_code_path).resolve()
     if not user_file.is_file():
-        return {
+        return None, None, None, 0.0, {
             "status": "ERROR",
             "message": f"User code file not found: {user_code_path}",
             "details": "",
@@ -122,7 +117,7 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
         
     problem_path = base_problems / problem_id
     if not problem_path.is_dir():
-        return {
+        return None, None, None, 0.0, {
             "status": "ERROR",
             "message": f"Problem '{problem_id}' not found at {problem_path}",
             "details": "",
@@ -133,7 +128,7 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
     tb_path = problem_path / "testbench.v"
     
     if not meta_path.is_file():
-        return {
+        return None, None, None, 0.0, {
             "status": "ERROR",
             "message": f"Problem metadata file missing: {meta_path}",
             "details": "",
@@ -141,7 +136,7 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
         }
         
     if not tb_path.is_file():
-        return {
+        return None, None, None, 0.0, {
             "status": "ERROR",
             "message": f"Problem testbench file missing: {tb_path}",
             "details": "",
@@ -152,7 +147,7 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
         with open(meta_path, "r", encoding="utf-8") as f:
             meta = json.load(f)
     except Exception as e:
-        return {
+        return None, None, None, 0.0, {
             "status": "ERROR",
             "message": f"Failed to parse meta.json: {str(e)}",
             "details": "",
@@ -160,7 +155,75 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
         }
         
     time_limit_sec = float(meta.get("time_limit_sec", 5))
+    return user_file, tb_path, meta, time_limit_sec, None
+
+
+def _format_compile_error(compile_output: str, elapsed_ms: int) -> dict:
+    lines = compile_output.strip().splitlines()
+    trimmed_lines = lines[:20]
+    if len(lines) > 20:
+        trimmed_lines.append(f"... [trimmed remaining {len(lines) - 20} lines of compiler output]")
+    trimmed_details = "\n".join(trimmed_lines)
+    return {
+        "status": "COMPILE_ERROR",
+        "message": "Compilation failed.",
+        "details": trimmed_details,
+        "runtime_ms": elapsed_ms
+    }
+
+
+def _parse_sim_output(sim_output: str, elapsed_ms: int) -> dict:
+    pass_line = None
+    fail_line = None
     
+    for line in sim_output.splitlines():
+        s_line = line.strip()
+        if s_line.startswith("PASS"):
+            pass_line = s_line
+            break
+        elif s_line.startswith("FAIL:"):
+            fail_line = s_line
+            break
+            
+    if pass_line is not None:
+        return {
+            "status": "PASS",
+            "message": pass_line,
+            "details": sim_output,
+            "runtime_ms": elapsed_ms
+        }
+    elif fail_line is not None:
+        return {
+            "status": "FAIL",
+            "message": fail_line,
+            "details": sim_output,
+            "runtime_ms": elapsed_ms
+        }
+    else:
+        return {
+            "status": "ERROR",
+            "message": "Neither PASS nor FAIL: indicator found in testbench output.",
+            "details": sim_output if sim_output.strip() else "No output produced by simulator.",
+            "runtime_ms": elapsed_ms
+        }
+
+
+def run_submission(problem_id: str, user_code_path: str, problems_dir: str = None) -> dict:
+    """
+    Grading function for Verilog code submissions.
+    
+    Args:
+        problem_id (str): Identifier of the problem (e.g., 'mux2to1').
+        user_code_path (str): Path to the user's Verilog file.
+        problems_dir (str, optional): Base directory for problems. Defaults to 'problems' relative to workspace root.
+        
+    Returns:
+        dict: Result containing status, message, details, and runtime_ms.
+    """
+    user_file, tb_path, meta, time_limit_sec, err = _load_problem(problem_id, user_code_path, problems_dir)
+    if err:
+        return err
+        
     start_time = time.monotonic()
     
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -212,17 +275,7 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
             
         if compile_code != 0:
             elapsed_ms = int((time.monotonic() - start_time) * 1000)
-            lines = compile_output.strip().splitlines()
-            trimmed_lines = lines[:20]
-            if len(lines) > 20:
-                trimmed_lines.append(f"... [trimmed remaining {len(lines) - 20} lines of compiler output]")
-            trimmed_details = "\n".join(trimmed_lines)
-            return {
-                "status": "COMPILE_ERROR",
-                "message": "Compilation failed.",
-                "details": trimmed_details,
-                "runtime_ms": elapsed_ms
-            }
+            return _format_compile_error(compile_output, elapsed_ms)
             
         # Step 2: Run simulation with vvp
         elapsed_compilation = time.monotonic() - start_time
@@ -263,38 +316,5 @@ def run_submission(problem_id: str, user_code_path: str, problems_dir: str = Non
             }
             
         elapsed_ms = int((time.monotonic() - start_time) * 1000)
-        
-        # Step 3: Parse testbench output contract
-        pass_line = None
-        fail_line = None
-        
-        for line in sim_output.splitlines():
-            s_line = line.strip()
-            if s_line.startswith("PASS"):
-                pass_line = s_line
-                break
-            elif s_line.startswith("FAIL:"):
-                fail_line = s_line
-                break
-                
-        if pass_line is not None:
-            return {
-                "status": "PASS",
-                "message": pass_line,
-                "details": sim_output,
-                "runtime_ms": elapsed_ms
-            }
-        elif fail_line is not None:
-            return {
-                "status": "FAIL",
-                "message": fail_line,
-                "details": sim_output,
-                "runtime_ms": elapsed_ms
-            }
-        else:
-            return {
-                "status": "ERROR",
-                "message": "Neither PASS nor FAIL: indicator found in testbench output.",
-                "details": sim_output if sim_output.strip() else "No output produced by simulator.",
-                "runtime_ms": elapsed_ms
-            }
+        return _parse_sim_output(sim_output, elapsed_ms)
+
