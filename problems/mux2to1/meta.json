@@ -3,5 +3,5 @@
   "title": "2-to-1 Multiplexer",
   "difficulty": "Easy",
   "top_module": "mux2to1",
-  "time_limit_sec": 5
+  "time_limit_sec": 15
 }

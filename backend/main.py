@@ -4,9 +4,11 @@ from fastapi import FastAPI, Depends, HTTPException, status, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
+from backend.config import settings
 from backend.database import get_db, init_db, sync_problems
 from backend.models import Problem, Submission
 from backend.schemas import (
@@ -36,17 +38,12 @@ app = FastAPI(
     openapi_url="/openapi.json"
 )
 
-# CORS configuration for local development
-origins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-]
+# Configurable CORS origins via FRONTEND_ORIGINS environment variable
+origins = [o.strip() for o in settings.frontend_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=origins if origins else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -68,10 +65,17 @@ def get_root(request: Request):
 
 
 @app.get("/api/health", response_model=HealthResponse, summary="Health Check")
-def get_health():
+def get_health(db: Session = Depends(get_db)):
     """
-    Verifies overall API health status without executing Verilog grading.
+    Verifies overall API health status and database connectivity without executing Verilog grading.
     """
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database connectivity health check failed."
+        )
     return {
         "status": "healthy"
     }

@@ -1,0 +1,7 @@
+{
+  "id": "configurable_alu",
+  "title": "Configurable ALU",
+  "difficulty": "Medium",
+  "top_module": "configurable_alu",
+  "time_limit_sec": 15
+}

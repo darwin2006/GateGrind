@@ -1,0 +1,7 @@
+{
+  "id": "priority_arbiter",
+  "title": "Priority Arbiter",
+  "difficulty": "Medium",
+  "top_module": "priority_arbiter",
+  "time_limit_sec": 15
+}

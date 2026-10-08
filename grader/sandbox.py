@@ -159,7 +159,7 @@ def run_submission_sandboxed(
             returncode, output = _run_process_with_cap(
                 cmd=docker_cmd,
                 cwd=temp_dir_path,
-                timeout_sec=time_limit_sec,
+                timeout_sec=time_limit_sec + 15.0,
                 max_bytes=10240
             )
         except subprocess.TimeoutExpired:
