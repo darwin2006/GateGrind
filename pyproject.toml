@@ -1,2 +1,16 @@
+[project]
+name = "gategrind"
+version = "0.1.0"
+description = "GateGrind - VLSI Verilog Practice Platform"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "python-dotenv",
+    "pydantic",
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
