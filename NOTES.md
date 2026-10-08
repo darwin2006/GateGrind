@@ -92,3 +92,12 @@ vlsi-platform/
 - [x] Phase 3: Configured Supabase PostgreSQL integration via SQLAlchemy 2.x and `.env` environment variables without exposing secret credentials.
 - [x] Phase 3: Added problem synchronization from `problems/` directory into database records on startup (`sync_problems`).
 - [x] Phase 3: Created 15 backend tests in `tests/test_backend.py` covering health, problems API, submission grading, storage/retrieval, security bounds (100 KB limit, path sanitization, reference/testbench hiding), and database failure handling.
+- [x] Phase 4: Extracted Google Stitch frontend HTML files (`index.html`, `problems.html`, `problem.html`) into `frontend/` directory.
+- [x] Phase 4: Created `frontend/js/api.js`, `frontend/js/problems.js`, and `frontend/js/problem.js` for API integration and client-side problem listing/filtering.
+- [x] Phase 4: Integrated Monaco Editor CDN with light theme `vs`, Verilog syntax highlighting, and starter code loading without build tools or npm.
+- [x] Phase 4: Wired Run and Submit buttons to `POST /api/problems/{problem_id}/submit` with loading state, button disabling, duplicate submission prevention, and result rendering for PASS (Accepted), FAIL (Wrong Answer), COMPILE_ERROR (Compilation Error), and TIMEOUT (Time Limit Exceeded).
+- [x] Phase 4: Kept Get Hint button visible and disabled with 'Coming soon' tooltip for future phases.
+- [x] Phase 4: Mounted static frontend serving in FastAPI `backend/main.py` allowing single-server operation.
+- [x] Phase 4: Maintained existing Google Stitch visual design, layout, colors, typography, and Tailwind CSS classes without redesigning the UI.
+- [x] Phase 4: Verified all 33 unit tests pass cleanly in `pytest` and confirmed runtime integration over HTTP.
+

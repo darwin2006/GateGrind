@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>GateGrind</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#38485d","outline":"#777587","primary-container":"#4f46e5","error-container":"#ffdad6","on-tertiary-fixed":"#351000","on-tertiary":"#ffffff","surface-container-low":"#f2f3ff","surface-container-highest":"#dae2fd","secondary-container":"#d0e1fb","on-primary":"#ffffff","tertiary-fixed":"#ffdbcc","on-surface":"#131b2e","on-error-container":"#93000a","background":"#faf8ff","primary-fixed":"#e2dfff","secondary":"#505f76","on-primary-fixed":"#0f0069","surface-container":"#eaedff","on-tertiary-fixed-variant":"#7b2f00","surface-bright":"#faf8ff","on-secondary-container":"#54647a","surface-variant":"#dae2fd","error":"#ba1a1a","surface-dim":"#d2d9f4","tertiary-container":"#a44100","on-surface-variant":"#464555","surface-container-high":"#e2e7ff","inverse-on-surface":"#eef0ff","on-secondary":"#ffffff","tertiary":"#7e3000","on-primary-container":"#dad7ff","surface-tint":"#4d44e3","tertiary-fixed-dim":"#ffb695","primary-fixed-dim":"#c3c0ff","outline-variant":"#c7c4d8","primary":"#3525cd","secondary-fixed-dim":"#b7c8e1","surface":"#faf8ff","on-primary-fixed-variant":"#3323cc","surface-container-lowest":"#ffffff","inverse-surface":"#283044","inverse-primary":"#c3c0ff","secondary-fixed":"#d3e4fe","on-tertiary-container":"#ffd2be","on-error":"#ffffff","on-background":"#131b2e","on-secondary-fixed":"#0b1c30"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xs":"0.25rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xl":"2rem",margin:"1.5rem","space-md":"1rem",gutter:"1rem"},fontFamily:{"label-md":["Inter"],display:["Inter"],"headline-md":["Inter"],"code-sm":["JetBrains Mono"],"code-md":["JetBrains Mono"],"body-md":["Inter"],"body-lg":["Inter"],"headline-sm":["Inter"],"code-lg":["JetBrains Mono"],"label-sm":["Inter"],"headline-lg":["Inter"],"body-sm":["Inter"]},fontSize:{"label-md":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.005em",fontWeight:"500"}],display:["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.025em",fontWeight:"700"}],"headline-md":["1.375rem",{lineHeight:"1.75rem",letterSpacing:"-0.015em",fontWeight:"600"}],"code-sm":["0.75rem",{lineHeight:"1.125rem",letterSpacing:"0em",fontWeight:"400"}],"code-md":["0.8125rem",{lineHeight:"1.375rem",letterSpacing:"0em",fontWeight:"400"}],"body-md":["0.875rem",{lineHeight:"1.375rem",letterSpacing:"0em",fontWeight:"400"}],"body-lg":["1rem",{lineHeight:"1.625rem",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["1.125rem",{lineHeight:"1.5rem",letterSpacing:"-0.01em",fontWeight:"600"}],"code-lg":["0.9375rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"400"}],"label-sm":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.02em",fontWeight:"600"}],"body-sm":["0.75rem",{lineHeight:"1.125rem",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-surface-container"><div class="h-14 px-8 flex items-center justify-between"><a class="flex items-center gap-3 cursor-pointer" href="index.html"><img alt="GateGrind Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Wx6tgVjZaTSJ8mTksoddGOztS-JJpwyRIXtC-oPcem6HRPdurD-WHNnMNQKur4Pmjbk6sIE1vLdJKnabsp_n5jOIMQTFv_Ju22zZgdk7ovImTyBzFbNo7viDLeFPkLuCC2RW3lUjMoGdweWF6FBC4rVa9X8XxSKLNbMiIxHTt1ZAA4ww9pD3liC-uK0VaQVodCa4ti0x1m9cW5Ghwc4lDX8WiL2xxAp2v2ir-wFqTZ"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">GateGrind</span></a><div class="flex items-center gap-6"><nav class="flex items-center" data-active-classes="text-primary font-medium"><a aria-current="page" class="transition-colors text-primary font-medium" href="problems.html">Problems</a></nav><a class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-primary transition-colors shadow-sm" href="problems.html">Start practicing</a></div></div></header><main class="flex-1 w-full pt-14 bg-surface-container-lowest"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-8 py-10 space-y-8">
+<!-- Top Stats & Header Banner -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-primary font-code-sm text-code-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            EDA BENCHMARK SUITE v2.4
+          </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">124 RTL Modules</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Problems</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Sharpen your Verilog and SystemVerilog RTL design skills with industry-standard synthesis checks and interactive waveform validation.
+        </p>
+</div>
+<!-- Quick Telemetry Chips -->
+<div class="flex items-center gap-3 bg-surface-container-low p-2 rounded-xl">
+<div class="px-4 py-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Solved RTL</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">24<span class="text-on-surface-variant font-normal text-body-sm">/124</span></div>
+</div>
+<div class="px-4 py-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pass Rate</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold text-primary">82.4%</div>
+</div>
+<div class="px-4 py-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Streak</div>
+<div class="font-headline-sm text-headline-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1; font-size: 1.1rem;">bolt</span>
+            5d
+          </div>
+</div>
+</div>
+</div>
+<!-- Filter Bar & Search -->
+<div class="bg-surface-container-low p-3 rounded-xl flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between shadow-sm">
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-10 pr-4 py-2 rounded-lg outline-none focus:bg-surface-container-lowest transition-all placeholder:text-outline-variant" id="search-input" placeholder="Search problems by title, concept, or opcode..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Topic Filter -->
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md pl-3.5 pr-8 py-2 rounded-lg shadow-sm cursor-pointer outline-none hover:bg-surface-container-high transition-colors" id="topic-filter">
+<option value="all">All Topics</option>
+<option value="Combinational">Combinational</option>
+<option value="Sequential">Sequential</option>
+<option value="FSM">FSM</option>
+<option value="Memory">Memory</option>
+<option value="Arithmetic">Arithmetic</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Difficulty Filter -->
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md pl-3.5 pr-8 py-2 rounded-lg shadow-sm cursor-pointer outline-none hover:bg-surface-container-high transition-colors" id="difficulty-filter">
+<option value="all">All Difficulties</option>
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Status Filter Toggle -->
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md pl-3.5 pr-8 py-2 rounded-lg shadow-sm cursor-pointer outline-none hover:bg-surface-container-high transition-colors" id="status-filter">
+<option value="all">All Statuses</option>
+<option value="solved">Solved</option>
+<option value="unsolved">Unsolved</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm px-3 py-2 rounded-lg hover:bg-surface-container transition-colors" id="reset-filters">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+          Reset
+        </button>
+</div>
+</div>
+<!-- Interactive Problem Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm tracking-wide uppercase">
+<th class="py-3.5 pl-6 pr-3 w-12 text-center" scope="col">Status</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Title &amp; ID</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Topic</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Difficulty</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Acceptance</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Testbench Vectors</th>
+<th class="py-3.5 pr-6 pl-4 text-right font-semibold" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="problems-body">
+<!-- Row 1 -->
+<tr class="problem-row bg-surface-container-lowest hover:bg-surface-container-low transition-colors group" data-diff="Easy" data-status="solved" data-topic="Combinational">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-fixed text-primary font-bold" title="Solved">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#1</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    2-to-1 Multiplexer
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+                  Combinational
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-highest text-primary font-label-sm text-label-sm font-medium">
+                  Easy
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">88.4%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88.4%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  16 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm font-medium transition-colors" href="#">
+                  Workspace
+                </a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="problem-row bg-surface-container-low/40 hover:bg-surface-container-low transition-colors group" data-diff="Easy" data-status="solved" data-topic="Sequential">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-fixed text-primary font-bold" title="Solved">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#2</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    4-bit Counter
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+                  Sequential
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-highest text-primary font-label-sm text-label-sm font-medium">
+                  Easy
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">79.1%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 79.1%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  32 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm font-medium transition-colors" href="#">
+                  Workspace
+                </a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="problem-row bg-surface-container-lowest hover:bg-surface-container-low transition-colors group" data-diff="Easy" data-status="unsolved" data-topic="Sequential">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-container text-outline" title="Unsolved">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#3</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    D Flip-Flop with Reset
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+                  Sequential
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-highest text-primary font-label-sm text-label-sm font-medium">
+                  Easy
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">84.5%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 84.5%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  24 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-sm text-label-sm font-medium transition-colors shadow-sm" href="#">
+                  Solve
+                </a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="problem-row bg-surface-container-low/40 hover:bg-surface-container-low transition-colors group" data-diff="Medium" data-status="unsolved" data-topic="Sequential">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-container text-outline" title="Unsolved">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#4</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    Shift Register (SISO/SIPO)
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-fixed text-primary font-label-sm text-label-sm font-medium">
+                  Sequential
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-medium">
+                  Medium
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">62.3%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 62.3%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  48 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-sm text-label-sm font-medium transition-colors shadow-sm" href="#">
+                  Solve
+                </a>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="problem-row bg-surface-container-lowest hover:bg-surface-container-low transition-colors group" data-diff="Medium" data-status="solved" data-topic="FSM">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-fixed text-primary font-bold" title="Solved">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#5</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    Traffic Light FSM
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-medium">
+                  FSM
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-medium">
+                  Medium
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">54.7%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 54.7%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  60 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm font-medium transition-colors" href="#">
+                  Workspace
+                </a>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="problem-row bg-surface-container-low/40 hover:bg-surface-container-low transition-colors group" data-diff="Hard" data-status="unsolved" data-topic="Memory">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-container text-outline" title="Unsolved">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#6</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    Synchronous FIFO
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface-container-highest text-secondary font-label-sm text-label-sm font-medium">
+                  Memory
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container text-error font-label-sm text-label-sm font-medium">
+                  Hard
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">38.1%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 38.1%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  128 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-sm text-label-sm font-medium transition-colors shadow-sm" href="#">
+                  Solve
+                </a>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="problem-row bg-surface-container-lowest hover:bg-surface-container-low transition-colors group" data-diff="Hard" data-status="unsolved" data-topic="FSM">
+<td class="py-4 pl-6 pr-3 text-center">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-container text-outline" title="Unsolved">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">#7</span>
+<a class="font-label-md text-label-md text-on-surface font-medium hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+                    UART Transmitter
+                    <span class="material-symbols-outlined text-outline text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-medium">
+                  FSM / Protocol
+                </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container text-error font-label-sm text-label-sm font-medium">
+                  Hard
+                </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">31.9%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 31.9%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">tune</span>
+                  96 vectors
+                </div>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<a class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-sm text-label-sm font-medium transition-colors shadow-sm" href="#">
+                  Solve
+                </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bottom Pagination & Counts -->
+<div class="p-4 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          Showing <span class="font-medium text-on-surface">1-7</span> of <span class="font-medium text-on-surface">124</span> problems
+        </div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm disabled:opacity-40 flex items-center gap-1" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+            Previous
+          </button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm font-medium">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm font-medium">3</button>
+<span class="px-1 text-on-surface-variant font-code-sm">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm font-medium">18</button>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center gap-1">
+            Next
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Editorial Learning Path Strip (Notion/Linear style benchmark tip) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+<div class="p-5 rounded-xl bg-surface-container-low flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[15px]">State Machine Track</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mealy vs Moore architectural patterns with zero glitch state decoding.</p>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[15px]">FIFO &amp; CDC Mastery</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dual-clock synchronization, Gray coding, and full/empty flags.</p>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[15px]">SystemVerilog Assertions</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Verify complex protocols with immediate and concurrent SVA properties.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/problems.js"></script>
+</main><footer class="w-full bg-surface-container-lowest border-t border-surface-container py-6"><div class="max-w-7xl mx-auto px-8 flex flex-col sm:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2"><img alt="GateGrind Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Wx6tgVjZaTSJ8mTksoddGOztS-JJpwyRIXtC-oPcem6HRPdurD-WHNnMNQKur4Pmjbk6sIE1vLdJKnabsp_n5jOIMQTFv_Ju22zZgdk7ovImTyBzFbNo7viDLeFPkLuCC2RW3lUjMoGdweWF6FBC4rVa9X8XxSKLNbMiIxHTt1ZAA4ww9pD3liC-uK0VaQVodCa4ti0x1m9cW5Ghwc4lDX8WiL2xxAp2v2ir-wFqTZ"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">GateGrind</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 GateGrind. Digital logic and HDL training platform. All rights reserved.</p></div></footer></body></html>

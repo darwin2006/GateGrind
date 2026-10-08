@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
-from typing import List
-from fastapi import FastAPI, Depends, HTTPException, status
+from typing import List, Union
+from fastapi import FastAPI, Depends, HTTPException, status, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -34,10 +36,12 @@ app = FastAPI(
     openapi_url="/openapi.json"
 )
 
-# CORS configuration for local React frontend development
+# CORS configuration for local development
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
 ]
 
 app.add_middleware(
@@ -49,11 +53,14 @@ app.add_middleware(
 )
 
 
-@app.get("/", response_model=RootResponse, summary="Root Endpoint")
-def get_root():
+@app.get("/", summary="Root Endpoint")
+def get_root(request: Request):
     """
-    Returns basic service status and service name.
+    Returns basic service status for API requests or serves index.html for browser navigation.
     """
+    accept = request.headers.get("accept", "")
+    if "text/html" in accept:
+        return FileResponse("frontend/index.html")
     return {
         "status": "ok",
         "service": "VLSI Practice API"
@@ -179,3 +186,8 @@ def get_submission(submission_id: str, db: Session = Depends(get_db)):
         )
 
     return submission
+
+
+# Mount static frontend directory to serve plain HTML, CSS, and JS assets from single FastAPI server
+app.mount("/", StaticFiles(directory="frontend", html=True), name="static")
+

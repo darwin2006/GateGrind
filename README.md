@@ -1,15 +1,14 @@
-# VLSI Platform Grader (Phase 1, Phase 2 Sandbox & Phase 3 FastAPI Backend)
+# VLSI Platform Grader (Phase 4 Full-Stack Single-Server Application)
 
-A lightweight, secure auto-grading platform for Verilog HDL submissions, powered by Icarus Verilog (`iverilog` + `vvp`), Docker container isolation, and a FastAPI backend with Supabase PostgreSQL database storage.
-
-> [!WARNING]
-> **Security Notice**: Current grading uses the local grader for development. Docker sandboxing is not yet active for API submissions in Phase 3. This local execution mode is not production-safe for untrusted public users without container sandboxing enabled.
+A lightweight, secure auto-grading platform for Verilog HDL submissions, powered by Icarus Verilog (`iverilog` + `vvp`), Docker container isolation, FastAPI backend with Supabase/SQLite database storage, and a Google Stitch plain HTML/Tailwind/Vanilla JS frontend with Monaco Editor.
 
 ---
 
 ## Technical Stack
+- **Frontend**: Plain HTML5, Tailwind CSS (CDN), Vanilla JavaScript (No React, No npm, No build step)
+- **Code Editor**: Monaco Editor (Light theme `vs`, Verilog syntax highlighting)
 - **Backend Framework**: FastAPI & Uvicorn
-- **Database & ORM**: Supabase PostgreSQL & SQLAlchemy 2.x
+- **Database & ORM**: PostgreSQL / SQLite & SQLAlchemy 2.x
 - **Configuration & Validation**: Pydantic v2 & `pydantic-settings`
 - **Language & Runtime**: Python 3.10+
 - **HDL Simulator**: Icarus Verilog (`iverilog` compiler + `vvp` simulation runtime)
@@ -22,13 +21,21 @@ A lightweight, secure auto-grading platform for Verilog HDL submissions, powered
 
 ```text
 vlsi-platform/
+  frontend/            # Google Stitch visual design frontend
+    index.html         # Landing page
+    problems.html      # Problem catalog listing page
+    problem.html       # Problem solving workspace page with Monaco Editor
+    js/
+      api.js           # API client for backend communication
+      problems.js      # Problems listing & client-side filtering logic
+      problem.js       # Workspace state, Monaco initialization & submission logic
   backend/
     __init__.py
     config.py          # Environment settings loader (.env, DATABASE_URL)
     database.py        # SQLAlchemy engine, session maker, DB init & problem sync
     models.py          # SQLAlchemy models (Problem, Submission)
     schemas.py         # Pydantic schemas (ProblemSummary, ProblemDetail, SubmissionCreate, SubmissionResponse)
-    main.py            # FastAPI application, CORS, and endpoint routes
+    main.py            # FastAPI application, CORS, static frontend mount, and API routes
     services/
       __init__.py
       grading_service.py # Service layer wrapping the Verilog grader
@@ -52,7 +59,6 @@ vlsi-platform/
     test_backend.py    # Pytest suite for FastAPI endpoints & database integration
     test_grader.py     # Pytest suite for direct host grader
     test_sandbox.py    # Pytest suite for Docker sandboxed grader
-  .env.example         # Environment variable template
   requirements.txt     # Python dependencies
   README.md            # Documentation
   NOTES.md             # Development notes
@@ -79,15 +85,20 @@ vlsi-platform/
 
 ---
 
-## Running the FastAPI Backend
+## Running the Single-Server Application
 
-Start the development server with live reload:
+Start the FastAPI server:
 
 ```bash
 python -m uvicorn backend.main:app --reload
 ```
 
-The API will run locally at `http://127.0.0.1:8000`.
+The application will run locally at `http://127.0.0.1:8000`.
+
+### Opening the Website
+- **Landing Page**: `http://127.0.0.1:8000/` or `http://127.0.0.1:8000/index.html`
+- **Problems List**: `http://127.0.0.1:8000/problems.html`
+- **Problem Workspace**: `http://127.0.0.1:8000/problem.html?id=mux2to1`
 
 ### Interactive API Documentation (Swagger)
 - **Swagger UI**: `http://127.0.0.1:8000/docs`
